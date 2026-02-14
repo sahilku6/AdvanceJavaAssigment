@@ -1,6 +1,7 @@
 package org.example.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "address")
@@ -18,16 +19,28 @@ public class Address {
     private double latitude;
     private double longitude;
 
+    // -------- TRANSIENT FIELD (not stored in DB) --------
+    @Transient
+    private LocalDate createdDate;
+
+    // -------- IMAGE STORED AS BLOB --------
+    @Lob
+    @Column(name = "image_data", columnDefinition = "LONGBLOB")
+    private byte[] imageData;
+
     public Address() {}
 
     public Address(String street, String city, String state,
-                   int pincode, double latitude, double longitude) {
+                   int pincode, double latitude, double longitude,
+                   LocalDate createdDate, byte[] imageData) {
         this.street = street;
         this.city = city;
         this.state = state;
         this.pincode = pincode;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.createdDate = createdDate;
+        this.imageData = imageData;
     }
 
     public Long getId() { return id; }
@@ -49,4 +62,10 @@ public class Address {
 
     public double getLongitude() { return longitude; }
     public void setLongitude(double longitude) { this.longitude = longitude; }
+
+    public LocalDate getCreatedDate() { return createdDate; }
+    public void setCreatedDate(LocalDate createdDate) { this.createdDate = createdDate; }
+
+    public byte[] getImageData() { return imageData; }
+    public void setImageData(byte[] imageData) { this.imageData = imageData; }
 }
